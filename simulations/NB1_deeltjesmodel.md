@@ -230,6 +230,24 @@ En als je wilt gaan voor een uitdaging:
 
 ```python
 ### YOUR CODE HERE ###
+### YOUR CODE HERE ###
+particles = []
+amount = 10
+
+for i in range(amount):
+    particles.append(ParticleClass(m=1, v=[np.random.randint(-5, 5), 0.005], r=[i, 0.0], R=1))
+
+for particle in particles:
+    colors = ['r.', 'b.', 'y', 'p.', 'c.', 'g.', 's.', 'm.', 'i.', 'd.']
+    color = colors[np.random.randint(0, len(colors))]
+    plt.ylim(-0.01, 0.01)
+    
+    plt.plot(particle.r[0], particle.r[1], color=color)
+    particle.update_position(1.0)
+    plt.plot(particle.r[0], particle.r[1], color=color)
+
+
+
 ```
 
 Onze simulaties worden snel “zwaar”. Er moeten veel berekeningen gedaan worden en dat kost nu eenmaal tijd. Nu is het wel zo dat sommige berekeningen meer tijd kosten dan anderen. Om te kijken of een stukje code geoptimaliseerd kan worden, moeten we een timer maken. Dat kan met onderstaande code:
@@ -243,8 +261,8 @@ start = time.time()
 array = np.array([])
 N = int(1e5)
 
-for i in range(N):
-    array = np.append(array,np.random.rand(1))
+
+array = np.append(array,np.random.rand(N))
 
 eind = time.time()
 lengte = eind - start
@@ -268,7 +286,7 @@ Met de MyST extentie in jupyterlab kun je gebruik maken van [eval](https://mystm
 ```
 
 ```{solution} ex-intro-3
-De runtime is {eval}`<naam variabele>` korter.
+De runtime is {eval}`array` korter.
 ```
 
 ```python
@@ -404,11 +422,14 @@ def init():
     return dot,
 
 # Update function for each frame
+# doorlopende doos
 def update(frame):
     particle.update_position()
+    if(particle.r[0] > 10 or particle.r[0] < -10):
+        particle.v[0] = particle.v[0] * -1 
     dot.set_data([particle.r[0]], [particle.r[1]])
+### YOUR CODE HERE ###
     return dot,
-
 # Create animation
 ani = FuncAnimation(fig, update, frames=range(200), init_func=init, blit=True, interval=50)
 
@@ -431,8 +452,10 @@ Controleer je eigen antwoord door de functie hierboven even te vervangen door de
 # doorlopende doos
 def update(frame):
     particle.update_position()
-    dot.set_data([particle.r[0]], [particle.r[1]])
 ### YOUR CODE HERE ###
+    if particle.r[0] > 10:
+        particle.r[0] = -10 
+    dot.set_data([particle.r[0]], [particle_r[1]])
     return dot,         
 ```
 
@@ -447,6 +470,8 @@ Test wederom je code door de vernieuwde functie hierboven te plakken.
 # harde wanden
 def update(frame):
     particle.update_position()
+    if(particle.r[0] > 10):
+        particle.v[0] = particle.v[0] * -1 
     dot.set_data([particle.r[0]], [particle.r[1]])
 ### YOUR CODE HERE ###
     return dot,
@@ -464,7 +489,7 @@ dt = 0.1         # time step
 num_steps = 500  # number of time steps
 
 ### YOUR CODE HERE ###
-
+particle.v = [5.0, 3.0]
 # Create the figure and axis
 fig, ax = plt.subplots()
 ax.set_xlim(-10, 10)
@@ -485,6 +510,11 @@ def init():
 # Update function for each frame
 def update(frame):
     particle.update_position()
+    print('nigger')
+    if particle.r[0] < -10 or particle.r[0] > 10:
+        particle.v[0] = particle.v[0] * -1
+    elif particle.r[1] < -10 or particle.r[1] > 10:
+        particle.v[1] = particle.v[1] * -1
     dot.set_data([particle.r[0]], [particle.r[1]])
     ### YOUR CODE HERE ###
     return dot,
